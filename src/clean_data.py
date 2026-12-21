@@ -1,4 +1,3 @@
-from multiprocessing.reduction import duplicate
 import pandas as pd 
 from pathlib import Path 
 
@@ -29,7 +28,7 @@ df = df[df["y"].isin(["yes", "no"])]
 
 df.to_csv(
     PROCESSED_DIR / "bank_cleaned.csv",
-    index=False
+    index=False                    
 )
 
 print("\nCleaning Completed")
