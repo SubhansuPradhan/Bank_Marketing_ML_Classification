@@ -15,7 +15,7 @@ df.columns = (
 )
 
 duplicates = df.duplicated().sum()
-print(f"Duplicates: {duplicate}")
+print(f"Duplicates: {duplicates}")
 
 df = df.drop_duplicates()
 
