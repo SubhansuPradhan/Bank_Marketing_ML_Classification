@@ -1,6 +1,3 @@
-from scipy.optimize._basinhopping import RandomDisplacement
-from fsspec.caching import ReadAheadCache
-from src.clean_data import PROCESSED_DIR
 import pandas as pd 
 import joblib 
 import json 
@@ -25,7 +22,7 @@ from sklearn.metrics import (
     roc_auc_score
 )
 
-from src.preprocess import (
+from preprocess import (
     create_features,
     build_preprocessor
 )
@@ -91,6 +88,94 @@ results = []
 best_model = None
 best_score = -1
 best_name = None
+
+for name, algorithm in models.items():
+
+    pipeline = Pipeline([
+        ("preprocessor", preprocessor),
+        ("classifier", algorithm)
+    ])
+
+    print(f"\nTraining {name}....")
+
+    pipeline.fit(x_train, y_train)
+
+    prediction = pipeline.predict(x_test)
+    probabilities = pipeline.predict_proba(x_test)[:, 1]
+
+    accuracy = accuracy_score(y_test, prediction)
+
+    precision = precision_score(
+        y_test, prediction, zero_division=0
+    )
+
+    recall = recall_score(
+        y_test, prediction, zero_division=0
+    )
+
+    f1 = f1_score(
+        y_test, prediction, zero_division=0
+    )
+
+    auc = roc_auc_score(y_test, probabilities)
+
+    results.append({
+        "Model": name,
+        "Accuracy": accuracy,
+        "Precision": precision,
+        "Recall": recall,
+        "F1 Score": f1,
+        "ROC AUC": auc
+    })
+
+    print("Accuracy", round(accuracy, 4))
+    print("Precision", round(precision, 4))
+    print("Recall", round(recall, 4))
+    print("F1 Score", round(f1, 4))
+    print("ROC AUC", round(auc, 4))
+    
+    if f1 > best_score:
+        best_score = f1
+        best_model = pipeline
+        best_name = name
+
+results_df = pd.DataFrame(results)
+
+results_df.to_csv(
+    REPORT_DIR / "model_comparison.csv",
+    index=False
+)
+
+print("\nModel Comparison: ")
+print(results_df)
+
+
+joblib.dump(
+    best_model,
+    MODEL_DIR / "best_model.pkl"
+)
+
+metadata = {
+    "best_model": type(best_model).__name__,
+    "selection_metric": "F1 SCORE",
+    "selection_score": float(best_score),
+    "features": x.columns.tolist()
+}
+
+with open(MODEL_DIR / "metadata.json", "w") as f:
+    json.dump(metadata, f, indent=4)
+
+print("\nBest Model: ", best_model)
+print("Saved Successfully !")
+
+
+
+
+
+
+
+
+
 
 
 

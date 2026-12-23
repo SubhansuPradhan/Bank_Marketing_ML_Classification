@@ -1,0 +1,23 @@
+{
+    "best_model": "Pipeline",
+    "selection_metric": "F1 SCORE",
+    "selection_score": 0.4398719707361683,
+    "features": [
+        "age",
+        "job",
+        "marital",
+        "education",
+        "default",
+        "balance",
+        "housing",
+        "loan",
+        "contact",
+        "day_of_week",
+        "month",
+        "campaign",
+        "pdays",
+        "previous",
+        "poutcome",
+        "previously_contacted"
+    ]
+}
