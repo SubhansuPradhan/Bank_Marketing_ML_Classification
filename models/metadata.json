@@ -1,7 +1,12 @@
 {
-    "best_model": "Pipeline",
-    "selection_metric": "F1 SCORE",
-    "selection_score": 0.4398719707361683,
+    "best_model": "Decision Tree",
+    "selection_metric": "Validation F1 Score",
+    "validation_f1_score": 0.43947858472998136,
+    "test_accuracy": 0.8324671016255667,
+    "test_precision": 0.3607556368068251,
+    "test_recall": 0.5595463137996219,
+    "test_f1_score": 0.4386809929603557,
+    "test_roc_auc": 0.7636871118223797,
     "features": [
         "age",
         "job",
