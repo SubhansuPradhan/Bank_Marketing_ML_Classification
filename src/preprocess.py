@@ -14,7 +14,10 @@ def create_features(df):
         df["pdays"] != -1
     ).astype(int)
 
-    df = df.drop(columns = ["duration"], errors = "ignore")
+    df = df.drop(
+        columns=["duration"],
+        errors="ignore"
+    )
 
     return df
 
